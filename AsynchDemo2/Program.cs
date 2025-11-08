@@ -4,13 +4,24 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            // Calling the asynchronous method
+            Task.Run(async () => await PerformLongOperationAsync()).Wait();
+            Console.WriteLine("Main method completed.");
         }
         public static async Task PerformLongOperationAsync()
         {
-            Console.WriteLine("Operation started...");
-            await Task.Delay(3000); // Simulate a delay of 3 seconds
-            Console.WriteLine("Operation completed.");
+            try
+            {
+                Console.WriteLine("Operation started...");
+                await Task.Delay(3000); // Simulate a delay
+                throw new InvalidOperationException("Simulated long operation error.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred: {ex.Message}");
+            }
         }
+
+
     }
 }
